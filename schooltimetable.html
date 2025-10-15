@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Timetable</title>
+</head>
+<style>
+body{
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: rgb(243, 214, 231);
+    margin: 0;
+    padding: 0;
+}
+
+h2{
+    text-align: center;
+    margin-top: 40px;
+    color:rgba(212, 93, 135, 0.807);
+}
+
+table{
+    border-collapse: collapse;
+    margin: 20px auto;
+    text-align: center;
+    min-width: 200px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgb(230, 111, 168);
+}
+th,td{
+    border: 1px solid #af446c;
+    padding: 6px 10px;
+}
+
+th{
+    background-color: rgb(248, 189, 210);
+    color:#9f144b;
+    font-weight: bold;
+}
+
+td{
+    background-color: #eedbe5;
+    color: #8b0737;
+}
+tr:nth-child(even) td{
+    background-color: #f4cedf;
+}
+</style>
+    <body>
+        <h2>Weekly Timetable</h2>
+
+        <table>
+            <tr>
+                <th>Day</th>
+                <th>9:00 - 9:45</th>
+                <th>9:45 - 10:35</th>
+                <th>10:35 - 10:45</th>
+                <th>10:45 - 11:30</th>
+                <th>11:30 -12:15</th>
+                <th>12:15 - 12:50</th>
+                <th>12:50 - 1:30</th>
+                <th>1:30 - 2:15</th>
+                <th>2:15 - 3:00</th>
+                <th>3:00 - 3:45</th>
+            </tr>
+        <tr>
+            <td>Monday</td>
+            <td>Phy</td>
+            <td>Eng</td>
+            <td rowspan="6">Morning Break</td>
+            <td>Che</td>
+            <td>M/C</td>
+            <td>Bio</td>
+            <td rowspan="6">Lunch Break</td>
+            <td>Bio</td>
+            <td colspan="2">Test</td>
+        
+        </tr>
+
+        <tr>
+            <td>Tuesday</td>
+            <td>Bio</td>
+            <td>Phy</td>
+            <td colspan="2">Che</td>
+            <td>AI</td>
+            <td colspan="2">M/C</td>
+            <td>Eng</td>
+        </tr>
+
+        <tr>
+            <td>Wednesday</td>
+            <td>M/C</td>
+            <td>Phy</td>
+            <td>Che</td>
+            <td>M/C</td>
+            <td >Bio</td>
+            <td>Bio</td>
+            <td>Games</td>
+            <td>AI</td>
+        </tr>
+
+        <tr>
+            <td>Thursday</td>
+            <td>M/C</td>
+            <td>Phy</td>
+            <td>Che</td>
+            <td colspan="2">Biolab</td>
+            <td>Eng</td>
+            <td>Bio</td>
+            <td>AI</td>
+        </tr>
+        <tr>
+        <td>Friday</td>
+        <td>Phy</td>
+        <td>M/C</td>
+        <td>Che</td>
+        <td colspan="2">CCA</td>
+        <td>Bio</td>
+        <td colspan="2">P/C lab</td>
+        </tr>
+
+        <tr>
+            <td>Saturday</td>
+            <td colspan="2">M/C</td>
+            <td colspan="2">Phy</td>
+            <td>Bio</td>
+            <td>Che</td>
+            <td colspan="2">Test</td>
+        
+        </tr>
+        </table>
+    </body>
+
+</html>

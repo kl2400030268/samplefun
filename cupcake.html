@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>⏳ Cute Study/Break Timer</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background-color: #eaf4c2;
+      color: #d41692;
+      text-align: center;
+      padding: 40px;
+      margin: 0;
+    }
+
+    .container {
+      background-color: #f3aac7;
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    .timer-circle {
+      font-size: 3rem;
+      font-weight: bold;
+      background-color: #f4f8c8;
+      border-radius: 50%;
+      width: 180px;
+      height: 180px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 20px auto;
+      border: 4px dashed #ff99cc;
+    }
+
+    .buttons button {
+      background-color: #eb1781;
+      border: none;
+      padding: 10px 20px;
+      margin: 8px;
+      border-radius: 10px;
+      font-size: 1rem;
+      color: rgb(244, 249, 250);
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .buttons button:hover {
+      background-color: #e36aa5;
+    }
+
+    #status {
+      font-size: 1.2rem;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌸 Pomodoro Timer 🌸</h1>
+    <div class="timer-circle">
+      <span id="minutes">25</span>:<span id="seconds">00</span>
+    </div>
+    <div class="buttons">
+      <button onclick="startTimer()">Start</button>
+      <button onclick="resetTimer()">Reset</button>
+      <button onclick="toggleMode()">Switch to Break</button>
+    </div>
+    <p id="status"> Time to Study!</p>
+  </div>
+
+  <script>
+    let studyMinutes = 25;
+    let breakMinutes = 5;
+    let isBreak = false;
+    let timer;
+    let timeLeft = studyMinutes * 60;
+
+    function updateDisplay() {
+      const mins = Math.floor(timeLeft / 60);
+      const secs = timeLeft % 60;
+      document.getElementById("minutes").textContent = String(mins).padStart(2, '0');
+      document.getElementById("seconds").textContent = String(secs).padStart(2, '0');
+    }
+
+    function startTimer() {
+      if (timer) return;
+
+      timer = setInterval(() => {
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          timer = null;
+          isBreak = !isBreak;
+          timeLeft = (isBreak ? breakMinutes : studyMinutes) * 60;
+          document.getElementById("status").textContent = isBreak ? "🍵 Time for a break!" : "🎀 Back to studying!";
+          updateDisplay();
+        } else {
+          timeLeft--;
+          updateDisplay();
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      timer = null;
+      timeLeft = (isBreak ? breakMinutes : studyMinutes) * 60;
+      updateDisplay();
+    }
+
+    function toggleMode() {
+      clearInterval(timer);
+      timer = null;
+      isBreak = !isBreak;
+      timeLeft = (isBreak ? breakMinutes : studyMinutes) * 60;
+      document.getElementById("status").textContent = isBreak ? "🍵 Break mode!" : "🎀 Study mode!";
+      updateDisplay();
+    }
+  </script>
+</body>
+</html>
+
